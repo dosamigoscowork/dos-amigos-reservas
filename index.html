@@ -1,0 +1,1075 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E4DACC}
+  ::selection{background:#BC6B4F;color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#ccbfac;border-radius:6px;border:3px solid transparent;background-clip:padding-box}
+  input,button,textarea{font-family:'Figtree',sans-serif}
+  .nohide::-webkit-scrollbar{height:0;width:0}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes modalIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#E4DACC;font-family:'Figtree',system-ui,sans-serif;color:#2C2622">
+
+  <!-- Mode toggle -->
+  <div style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:300;display:flex;gap:3px;background:#2C2622;padding:4px;border-radius:999px;box-shadow:0 8px 26px rgba(44,38,34,.34)">
+    <button onClick="{{ setClient }}" style="{{ modeClientStyle }}">App Cliente</button>
+    <button onClick="{{ setAdmin }}" style="{{ modeAdminStyle }}">Panel Admin</button>
+  </div>
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CLIENT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <sc-if value="{{ isClient }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:70px 16px 26px">
+      <x-import component="IOSDevice" from="./ios-frame.jsx" width="402" height="848" hint-size="402px,848px">
+        <div style="min-height:100%;position:relative;background:#EFE7DC;color:#2C2622;font-family:'Figtree',sans-serif;display:flex;flex-direction:column">
+
+          <!-- AUTH -->
+          <sc-if value="{{ vAuth }}" hint-placeholder-val="{{ true }}">
+            <div style="min-height:100%;display:flex;flex-direction:column">
+              <div style="flex:1;position:relative;background-color:#C9B79E;background-image:repeating-linear-gradient(45deg,#C9B79E,#C9B79E 11px,#BEA98B 11px,#BEA98B 22px)">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,38,34,0) 40%,rgba(44,38,34,.72) 100%)"></div>
+                <div style="position:absolute;left:28px;bottom:30px;right:28px">
+                  <img src="assets/logo-white.png" alt="Dos Amigos Cowork" style="height:86px;width:auto;display:block;margin-bottom:16px" />
+                  <div style="font-size:15px;color:#EFE3D2;margin-top:2px;max-width:24ch">Reserva oficinas y salas en segundos.</div>
+                </div>
+              </div>
+              <div style="background:#EFE7DC;padding:26px 26px 40px">
+                <sc-if value="{{ authEmailMode }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-family:'Spectral',serif;font-size:21px;margin-bottom:16px">ContinÃºa con tu correo</div>
+                  <input value="{{ authName }}" onInput="{{ setAuthName }}" placeholder="Nombre completo" style="width:100%;padding:14px 16px;border:1px solid #D8CCBC;border-radius:12px;background:#fff;font-size:15px;color:#2C2622;margin-bottom:10px;outline:none" />
+                  <input value="{{ authEmail }}" onInput="{{ setAuthEmailVal }}" placeholder="correo@ejemplo.com" style="width:100%;padding:14px 16px;border:1px solid #D8CCBC;border-radius:12px;background:#fff;font-size:15px;color:#2C2622;margin-bottom:16px;outline:none" />
+                  <button onClick="{{ submitEmail }}" style="width:100%;padding:15px;background:#BC6B4F;color:#fff;border:none;border-radius:12px;font-size:15.5px;font-weight:600;cursor:pointer">Crear cuenta</button>
+                  <button onClick="{{ backFromEmail }}" style="width:100%;padding:13px;background:transparent;color:#8A7E72;border:none;font-size:14px;cursor:pointer;margin-top:6px">Volver</button>
+                </sc-if>
+                <sc-if value="{{ authChooserMode }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:14px;color:#8A7E72;margin-bottom:16px;text-align:center">Crea tu cuenta o inicia sesiÃ³n</div>
+                  <button onClick="{{ loginGoogle }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:#fff;color:#2C2622;border:1px solid #E0D5C6;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px"><span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(#EA4335,#FBBC05,#34A853,#4285F4);display:inline-block"></span>Continuar con Google</button>
+                  <button onClick="{{ loginFacebook }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:#fff;color:#2C2622;border:1px solid #E0D5C6;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px"><span style="width:18px;height:18px;border-radius:5px;background:#1877F2;display:inline-block"></span>Continuar con Facebook</button>
+                  <button onClick="{{ startEmail }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:transparent;color:#2C2622;border:1px solid #C9BBA8;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer">Continuar con correo</button>
+                  <p style="font-size:11.5px;color:#A89C8E;text-align:center;margin-top:16px;line-height:1.5">Al continuar aceptas los TÃ©rminos y el Aviso de Privacidad de Dos Amigos Cowork.</p>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- PHONE -->
+          <sc-if value="{{ vPhone }}" hint-placeholder-val="{{ false }}">
+            <div style="min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:60px 28px;background:#EFE7DC">
+              <div style="display:flex;align-items:center;margin-bottom:18px">
+                <img src="assets/logo.png" alt="Dos Amigos Cowork" style="height:40px;width:auto;display:block" />
+              </div>
+              <div style="font-family:'Spectral',serif;font-size:28px;line-height:1.1;margin-bottom:8px">Tu WhatsApp</div>
+              <p style="font-size:14.5px;line-height:1.55;color:#5C5249;margin-bottom:22px">Lo usamos solo para confirmarte reservas o avisarte de cualquier cambio.</p>
+              <div style="font-size:12.5px;font-weight:600;color:#8A7E72;margin-bottom:7px">PaÃ­s</div>
+              <select value="{{ phoneCC }}" onChange="{{ setPhoneCC }}" style="width:100%;padding:14px 16px;border:1px solid #D8CCBC;border-radius:12px;background:#fff;font-size:15px;color:#2C2622;margin-bottom:12px;outline:none">
+                <option value="+52">MÃ©xico (+52)</option>
+                <option value="+1">Estados Unidos / CanadÃ¡ (+1)</option>
+                <option value="+34">EspaÃ±a (+34)</option>
+                <option value="+57">Colombia (+57)</option>
+                <option value="+54">Argentina (+54)</option>
+                <option value="+56">Chile (+56)</option>
+                <option value="+51">PerÃº (+51)</option>
+                <option value="+502">Guatemala (+502)</option>
+              </select>
+              <div style="font-size:12.5px;font-weight:600;color:#8A7E72;margin-bottom:7px">NÃºmero de WhatsApp</div>
+              <div style="display:flex;gap:10px;margin-bottom:20px">
+                <div style="display:flex;align-items:center;padding:0 14px;border:1px solid #D8CCBC;border-radius:12px;background:#F4EDE3;font-size:15px;font-weight:600;color:#5C5249">{{ phoneCC }}</div>
+                <input value="{{ phoneNum }}" onInput="{{ setPhoneNum }}" inputmode="tel" placeholder="NÃºmero a 10 dÃ­gitos" style="flex:1;padding:14px 16px;border:1px solid #D8CCBC;border-radius:12px;background:#fff;font-size:15px;color:#2C2622;outline:none" />
+              </div>
+              <button onClick="{{ savePhone }}" style="width:100%;padding:15px;background:#BC6B4F;color:#fff;border:none;border-radius:12px;font-size:15.5px;font-weight:600;cursor:pointer">Continuar</button>
+            </div>
+          </sc-if>
+
+          <!-- BROWSE -->
+          <sc-if value="{{ vBrowse }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:60px 0 96px">
+              <div style="padding:0 22px 8px">
+                <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#BC6B4F;font-weight:600">Dos Amigos</div>
+                <div style="font-family:'Spectral',serif;font-size:30px;margin-top:2px">Hola, {{ firstName }}</div>
+              </div>
+              <div class="nohide" style="display:flex;gap:8px;overflow-x:auto;padding:12px 22px 6px">
+                <sc-for list="{{ browseDays }}" as="d" hint-placeholder-count="10">
+                  <button onClick="{{ d.onClick }}" style="{{ d.style }}"><span style="font-size:11px;opacity:.7">{{ d.wk }}</span><span style="font-size:17px;font-weight:600">{{ d.day }}</span></button>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 22px 12px">
+                <div class="nohide" style="display:flex;gap:8px;overflow-x:auto">
+                  <sc-for list="{{ browseFilters }}" as="f" hint-placeholder-count="3">
+                    <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+                  </sc-for>
+                </div>
+                <div style="display:flex;gap:3px;background:#E4DACC;padding:3px;border-radius:999px;flex:none">
+                  <button onClick="{{ viewList }}" style="{{ viewListStyle }}">Lista</button>
+                  <button onClick="{{ viewFloor }}" style="{{ viewFloorStyle }}">Plano</button>
+                </div>
+              </div>
+
+              <!-- LIST -->
+              <sc-if value="{{ browseIsList }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:16px;padding:0 22px">
+                  <sc-for list="{{ officeCards }}" as="o" hint-placeholder-count="6">
+                    <button onClick="{{ o.open }}" style="text-align:left;background:#fff;border:none;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(44,38,34,.08),0 14px 30px -22px rgba(44,38,34,.5);cursor:pointer;padding:0">
+                      <div style="{{ o.coverStyle }};height:128px;position:relative">
+                        <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;color:#fff;background:rgba(44,38,34,.55);padding:5px 11px;border-radius:999px">{{ o.typeLabel }}</span>
+                        <span style="{{ o.availBadge }}">{{ o.availLabel }}</span>
+                        <span style="position:absolute;right:12px;bottom:10px;font-family:'Spline Sans Mono',monospace;font-size:10px;color:rgba(44,38,34,.4)">{{ o.photoTag }}</span>
+                      </div>
+                      <div style="padding:14px 16px 16px">
+                        <div style="font-family:'Spectral',serif;font-size:20px;line-height:1.1">{{ o.name }}</div>
+                        <div style="display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13.5px;color:#8A7E72">
+                          <span>{{ o.capLabel }}</span><span style="color:#D8CCBC">Â·</span><span style="color:#2C2622;font-weight:600">{{ o.rateLabel }}</span>
+                        </div>
+                      </div>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <!-- FLOOR -->
+              <sc-if value="{{ browseIsFloor }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:0 16px">
+                  <div style="font-size:12.5px;color:#8A7E72;margin:0 6px 10px">Toca un espacio en el plano para ver disponibilidad y reservar.</div>
+                  <div class="nohide" style="overflow-x:auto;border-radius:16px;border:1px solid #E0D5C6;background:#D9D6CF">
+                    <div style="position:relative;width:560px;min-width:560px">
+                      <img src="assets/floorplan.jpeg" alt="Plano" draggable="false" style="display:block;width:100%;user-select:none" />
+                      <sc-for list="{{ floorPins }}" as="p" hint-placeholder-count="8">
+                        <button onClick="{{ p.onClick }}" title="{{ p.name }}" style="{{ p.style }}">{{ p.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:16px;flex-wrap:wrap;padding:14px 8px 0;font-size:12.5px;color:#5C5249">
+                    <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;border-radius:50%;background:#6E8158;display:inline-block"></span>Disponible</span>
+                    <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;border-radius:50%;background:#B8863B;display:inline-block"></span>Poca disponibilidad</span>
+                    <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:11px;height:11px;border-radius:50%;background:#B0685C;display:inline-block"></span>Sin cupo</span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- BOOKINGS -->
+          <sc-if value="{{ vBookings }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:60px 22px 96px">
+              <div style="font-family:'Spectral',serif;font-size:30px;margin-bottom:16px">Mis reservas</div>
+              <sc-if value="{{ hasBookings }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <sc-for list="{{ myReservations }}" as="r" hint-placeholder-count="3">
+                    <div style="background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                        <div>
+                          <div style="font-family:'Spectral',serif;font-size:18px">{{ r.office }}</div>
+                          <div style="font-size:13.5px;color:#8A7E72;margin-top:3px">{{ r.dateLabel }}</div>
+                          <div style="font-size:13.5px;color:#5C5249;margin-top:1px">{{ r.timeLabel }} Â· {{ r.priceLabel }}</div>
+                        </div>
+                        <span style="{{ r.badgeStyle }}">{{ r.statusLabel }}</span>
+                      </div>
+                      <sc-if value="{{ r.cancellable }}" hint-placeholder-val="{{ true }}">
+                        <button onClick="{{ r.cancel }}" style="margin-top:12px;width:100%;padding:10px;background:#F4EDE3;color:#B0685C;border:none;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer">Cancelar reserva</button>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noBookings }}" hint-placeholder-val="{{ false }}">
+                <div style="text-align:center;padding:60px 20px;color:#8A7E72">
+                  <div style="width:54px;height:54px;border-radius:50%;background:#E4DACC;margin:0 auto 14px"></div>
+                  <div style="font-family:'Spectral',serif;font-size:19px;color:#2C2622;margin-bottom:6px">AÃºn no tienes reservas</div>
+                  <div style="font-size:14px;line-height:1.5">Explora los espacios y reserva tu lugar.</div>
+                  <button onClick="{{ goBrowse }}" style="margin-top:18px;padding:12px 22px;background:#BC6B4F;color:#fff;border:none;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer">Explorar espacios</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- PROFILE -->
+          <sc-if value="{{ vProfile }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:60px 22px 96px">
+              <div style="font-family:'Spectral',serif;font-size:30px;margin-bottom:18px">Perfil</div>
+              <div style="background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 3px rgba(44,38,34,.08);display:flex;align-items:center;gap:15px">
+                <div style="{{ avatarStyle }}">{{ userInitial }}</div>
+                <div>
+                  <div style="font-family:'Spectral',serif;font-size:20px">{{ userName }}</div>
+                  <div style="font-size:13.5px;color:#8A7E72;margin-top:2px">{{ userEmail }}</div>
+                  <div style="font-size:13.5px;color:#8A7E72;margin-top:1px">WhatsApp {{ userWhats }}</div>
+                  <span style="display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:#7C8466;background:#7C84661A;padding:3px 10px;border-radius:999px">{{ providerLabel }}</span>
+                </div>
+              </div>
+              <div style="background:#fff;border-radius:18px;margin-top:14px;box-shadow:0 1px 3px rgba(44,38,34,.08);overflow:hidden">
+                <div style="padding:15px 18px;border-bottom:1px solid #F0E8DC;font-size:15px">Datos de la cuenta</div>
+                <div style="padding:15px 18px;border-bottom:1px solid #F0E8DC;font-size:15px">MÃ©todos de pago</div>
+                <div style="padding:15px 18px;font-size:15px">Notificaciones</div>
+              </div>
+              <div style="background:#fff;border-radius:18px;margin-top:14px;padding:18px;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+                <div style="font-family:'Spectral',serif;font-size:18px;margin-bottom:3px">Ayuda y soporte</div>
+                <div style="font-size:13px;color:#8A7E72;margin-bottom:14px">Estamos para ayudarte. EscrÃ­benos o llÃ¡manos.</div>
+                <div style="display:flex;gap:10px">
+                  <a href="tel:+527751488847" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:#EFE7DC;color:#2C2622;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#BC6B4F;display:inline-block"></span>Llamar</a>
+                  <a href="https://wa.me/527751488847" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:#25D366;color:#fff;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none">Chat de WhatsApp</a>
+                </div>
+                <div style="font-size:12px;color:#A89C8E;margin-top:10px;text-align:center">+52 775 148 8847</div>
+              </div>
+              <button onClick="{{ logout }}" style="width:100%;margin-top:14px;padding:14px;background:transparent;color:#B0685C;border:1px solid #E0D5C6;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer">Cerrar sesiÃ³n</button>
+            </div>
+          </sc-if>
+
+          <!-- DETAIL -->
+          <sc-if value="{{ vDetail }}" hint-placeholder-val="{{ false }}">
+            <div style="min-height:100%;display:flex;flex-direction:column;background:#EFE7DC">
+              <div style="position:relative">
+                <div class="nohide" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">
+                  <sc-for list="{{ dGallery }}" as="g" hint-placeholder-count="3">
+                    <div style="{{ g.style }};min-width:402px;height:248px;scroll-snap-align:start;position:relative">
+                      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Spline Sans Mono',monospace;font-size:12px;color:rgba(44,38,34,.45)">{{ g.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <button onClick="{{ closeDetail }}" style="position:absolute;top:52px;left:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);border:none;cursor:pointer;font-size:19px;color:#2C2622;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center">â€¹</button>
+              </div>
+              <div style="flex:1;background:#EFE7DC;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;padding:22px 22px 120px">
+                <span style="{{ dTypePillStyle }}">{{ dOfficeType }}</span>
+                <div style="font-family:'Spectral',serif;font-size:27px;line-height:1.08;margin-top:10px">{{ dOfficeName }}</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#8A7E72">
+                  <span>{{ dCapLabel }}</span><span style="color:#D8CCBC">Â·</span><span style="color:#2C2622;font-weight:600">{{ dRateLabel }}</span>
+                </div>
+                <p style="font-size:14.5px;line-height:1.6;color:#5C5249;margin-top:14px">{{ dDesc }}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+                  <sc-for list="{{ dAmenities }}" as="am" hint-placeholder-count="4">
+                    <span style="font-size:12.5px;color:#5C5249;background:#fff;padding:6px 12px;border-radius:999px;border:1px solid #E8DECF">{{ am }}</span>
+                  </sc-for>
+                </div>
+
+                <div style="font-family:'Spectral',serif;font-size:20px;margin-top:26px;margin-bottom:4px">Disponibilidad</div>
+                <div class="nohide" style="display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px">
+                  <sc-for list="{{ dDays }}" as="d" hint-placeholder-count="10">
+                    <button onClick="{{ d.onClick }}" style="{{ d.style }}"><span style="font-size:11px;opacity:.7">{{ d.wk }}</span><span style="font-size:17px;font-weight:600">{{ d.day }}</span></button>
+                  </sc-for>
+                </div>
+                <div style="font-size:12px;color:#8A7E72;margin-bottom:8px">Selecciona en bloques de 30 min Â· cada reserva ocupa la hora completa.</div>
+                <div style="display:flex;flex-direction:column;gap:5px">
+                  <sc-for list="{{ dRows }}" as="s" hint-placeholder-count="12">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}">
+                      <span style="font-family:'Spline Sans Mono',monospace;font-size:12.5px;width:52px;text-align:left;color:#8A7E72">{{ s.time }}</span>
+                      <span style="{{ s.barStyle }}">{{ s.barText }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="position:sticky;bottom:0;background:rgba(239,231,220,.94);backdrop-filter:blur(8px);border-top:1px solid #E0D5C6;padding:14px 22px 26px;display:flex;align-items:center;gap:14px">
+                <div style="flex:1">
+                  <div style="font-size:12px;color:#8A7E72">{{ dFooterSub }}</div>
+                  <div style="font-family:'Spectral',serif;font-size:21px">{{ dFooterTotal }}</div>
+                </div>
+                <button onClick="{{ doReserve }}" style="{{ dReserveStyle }}">Reservar</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- TAB BAR -->
+          <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+            <div style="position:sticky;bottom:0;left:0;right:0;display:flex;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid #E8DECF;padding:8px 0 24px">
+              <button onClick="{{ goBrowse }}" style="{{ tabBrowseStyle }}"><span style="width:20px;height:20px;border-radius:5px;border:2px solid currentColor;display:inline-block"></span><span style="font-size:11px;font-weight:600">Explorar</span></button>
+              <button onClick="{{ goBookings }}" style="{{ tabBookingsStyle }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:inline-block"></span><span style="font-size:11px;font-weight:600">Reservas</span></button>
+              <button onClick="{{ goProfile }}" style="{{ tabProfileStyle }}"><span style="width:20px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2px solid currentColor;display:inline-block"></span><span style="font-size:11px;font-weight:600">Perfil</span></button>
+            </div>
+          </sc-if>
+
+        </div>
+      </x-import>
+    </div>
+  </sc-if>
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ADMIN LOGIN â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <sc-if value="{{ adminLogin }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#EDE6DA;padding:80px 20px">
+      <div style="width:400px;max-width:100%;background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(44,38,34,.08),0 24px 60px -30px rgba(44,38,34,.5);padding:34px 30px">
+        <div style="display:flex;align-items:center;margin-bottom:18px">
+          <img src="assets/logo.png" alt="Dos Amigos Cowork" style="height:50px;width:auto;display:block" />
+        </div>
+        <sc-if value="{{ adminIsSetup }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Spectral',serif;font-size:25px;margin-bottom:5px">Crea tu contraseÃ±a</div>
+          <p style="font-size:13.5px;color:#8A7E72;margin-bottom:20px">Primer acceso de dosamigoscowork@gmail.com. Define la contraseÃ±a de tu panel.</p>
+          <input type="password" value="{{ adminPwVal }}" onInput="{{ setAdminPw }}" placeholder="Nueva contraseÃ±a" style="width:100%;padding:13px 15px;border:1px solid #D8CCBC;border-radius:11px;background:#fff;font-size:14.5px;color:#2C2622;margin-bottom:10px;outline:none" />
+          <input type="password" value="{{ adminPw2Val }}" onInput="{{ setAdminPw2 }}" placeholder="Confirma la contraseÃ±a" style="width:100%;padding:13px 15px;border:1px solid #D8CCBC;border-radius:11px;background:#fff;font-size:14.5px;color:#2C2622;margin-bottom:16px;outline:none" />
+          <button onClick="{{ doAdminSetup }}" style="width:100%;padding:14px;background:#2C2622;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:600;cursor:pointer">Crear contraseÃ±a y entrar</button>
+        </sc-if>
+        <sc-if value="{{ adminIsLogin }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Spectral',serif;font-size:25px;margin-bottom:5px">Panel de administraciÃ³n</div>
+          <p style="font-size:13.5px;color:#8A7E72;margin-bottom:20px">Inicia sesiÃ³n para gestionar reservas.</p>
+          <input value="{{ adminEmailVal }}" onInput="{{ setAdminEmail }}" placeholder="Correo de administrador" style="width:100%;padding:13px 15px;border:1px solid #D8CCBC;border-radius:11px;background:#fff;font-size:14.5px;color:#2C2622;margin-bottom:10px;outline:none" />
+          <input type="password" value="{{ adminPwVal }}" onInput="{{ setAdminPw }}" placeholder="ContraseÃ±a" style="width:100%;padding:13px 15px;border:1px solid #D8CCBC;border-radius:11px;background:#fff;font-size:14.5px;color:#2C2622;margin-bottom:16px;outline:none" />
+          <button onClick="{{ doAdminLogin }}" style="width:100%;padding:14px;background:#2C2622;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:600;cursor:pointer">Iniciar sesiÃ³n</button>
+          <button onClick="{{ showForgot }}" style="width:100%;padding:11px;background:transparent;color:#8A7E72;border:none;font-size:13.5px;cursor:pointer;margin-top:6px">Â¿Olvidaste tu contraseÃ±a?</button>
+        </sc-if>
+        <sc-if value="{{ adminIsForgot }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Spectral',serif;font-size:25px;margin-bottom:5px">Restablecer contraseÃ±a</div>
+          <p style="font-size:13.5px;color:#8A7E72;margin-bottom:20px">Te enviaremos un enlace de restablecimiento a dosamigoscowork@gmail.com.</p>
+          <button onClick="{{ doAdminForgot }}" style="width:100%;padding:14px;background:#2C2622;color:#fff;border:none;border-radius:11px;font-size:15px;font-weight:600;cursor:pointer">Enviar enlace</button>
+          <button onClick="{{ doAdminReset }}" style="width:100%;padding:12px;background:#F4EDE3;color:#B0685C;border:none;border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:8px">Restablecer ahora (demo)</button>
+          <button onClick="{{ hideForgot }}" style="width:100%;padding:11px;background:transparent;color:#8A7E72;border:none;font-size:13.5px;cursor:pointer;margin-top:4px">Volver</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ADMIN â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <sc-if value="{{ adminConsole }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;background:#EDE6DA">
+      <!-- Sidebar -->
+      <aside style="width:248px;flex:none;background:#2C2622;color:#EFE7DC;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:26px 18px">
+        <div style="display:flex;align-items:center;gap:9px;padding:0 8px 6px">
+          <img src="assets/logo-white.png" alt="Dos Amigos Cowork" style="height:34px;width:auto;display:block" />
+        </div>
+        <div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#8E8175;padding:0 8px 22px">Panel de administraciÃ³n</div>
+        <nav style="display:flex;flex-direction:column;gap:3px">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+            <button onClick="{{ n.onClick }}" style="{{ n.style }}">{{ n.label }}<sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:11px;font-weight:700;background:#BC6B4F;color:#fff;padding:2px 8px;border-radius:999px">{{ n.badge }}</span></sc-if></button>
+          </sc-for>
+        </nav>
+        <div style="margin-top:auto;border-top:1px solid #43392F;padding-top:14px">
+          <div style="display:flex;align-items:center;gap:10px;padding:0 8px 12px">
+            <div style="width:34px;height:34px;border-radius:50%;background:#BC6B4F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none">A</div>
+            <div style="min-width:0"><div style="font-size:13.5px;color:#fff">Administrador</div><div style="font-size:11px;color:#8E8175;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">dosamigoscowork@gmail.com</div></div>
+          </div>
+          <button onClick="{{ adminLogout }}" style="width:100%;padding:10px;background:#43392F;color:#EFE7DC;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer">Cerrar sesiÃ³n</button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main style="flex:1;min-width:0;padding:64px 38px 48px">
+
+        <!-- DASH -->
+        <sc-if value="{{ aDash }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Spectral',serif;font-size:34px;margin-bottom:4px">Resumen</div>
+          <div style="font-size:14.5px;color:#8A7E72;margin-bottom:26px">{{ todayLong }}</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px">
+            <sc-for list="{{ statCards }}" as="c" hint-placeholder-count="4">
+              <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+                <div style="font-size:12.5px;color:#8A7E72;margin-bottom:10px">{{ c.label }}</div>
+                <div style="font-family:'Spectral',serif;font-size:30px;line-height:1;color:#2C2622">{{ c.value }}</div>
+                <div style="{{ c.subStyle }}">{{ c.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px">
+            <div style="background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                <div style="font-family:'Spectral',serif;font-size:20px">Solicitudes pendientes</div>
+                <span style="font-size:12px;font-weight:700;color:#B8863B;background:#B8863B1A;padding:3px 10px;border-radius:999px">{{ pendCount }}</span>
+              </div>
+              <sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ pendingList }}" as="p" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;gap:14px;padding:13px;border:1px solid #EFE7DC;border-radius:12px">
+                      <div style="flex:1;min-width:0">
+                        <div style="font-size:14.5px;font-weight:600">{{ p.office }}</div>
+                        <div style="font-size:12.5px;color:#8A7E72;margin-top:2px">{{ p.client }} Â· {{ p.dateLabel }} Â· {{ p.timeLabel }}</div>
+                      </div>
+                      <div style="font-family:'Spectral',serif;font-size:15px;color:#2C2622">{{ p.priceLabel }}</div>
+                      <button onClick="{{ p.confirm }}" style="padding:8px 13px;background:#6E8158;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer">Confirmar</button>
+                      <button onClick="{{ p.reject }}" style="padding:8px 12px;background:#F4EDE3;color:#B0685C;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer">Rechazar</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:30px;text-align:center;color:#8A7E72;font-size:14px">Sin solicitudes pendientes.</div>
+              </sc-if>
+            </div>
+            <div style="background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+              <div style="font-family:'Spectral',serif;font-size:20px;margin-bottom:14px">Agenda de hoy</div>
+              <sc-if value="{{ hasToday }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:2px">
+                  <sc-for list="{{ todayList }}" as="t" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid #F2EBE0">
+                      <span style="font-family:'Spline Sans Mono',monospace;font-size:13px;color:#8A7E72;width:104px">{{ t.timeLabel }}</span>
+                      <span style="width:8px;height:8px;border-radius:50%;flex:none;{{ t.dotStyle }}"></span>
+                      <span style="flex:1;font-size:14px">{{ t.office }}</span>
+                      <span style="font-size:12.5px;color:#8A7E72">{{ t.client }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noToday }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:30px;text-align:center;color:#8A7E72;font-size:14px">Nada agendado para hoy.</div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- RESERVAS -->
+        <sc-if value="{{ aRes }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="font-family:'Spectral',serif;font-size:34px">Reservas</div>
+            <button onClick="{{ openNewRes }}" style="padding:11px 18px;background:#BC6B4F;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">+ Nueva reserva</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+            <sc-for list="{{ resScopes }}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:18px;align-items:center;flex-wrap:wrap">
+            <sc-for list="{{ resFilters }}" as="f" hint-placeholder-count="4">
+              <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+            <input value="{{ resSearchVal }}" onInput="{{ setResSearch }}" placeholder="Buscar por cliente o espacioâ€¦" style="margin-left:auto;min-width:240px;padding:9px 15px;border:1px solid #D8CCBC;border-radius:999px;background:#fff;font-size:13.5px;color:#2C2622;outline:none" />
+          </div>
+          <div style="background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(44,38,34,.08);overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.2fr 1.1fr .9fr 1fr 1.1fr 1fr 1.6fr;gap:12px;padding:14px 22px;background:#F6F0E7;align-items:center">
+              <sc-for list="{{ resHeaders }}" as="h" hint-placeholder-count="6">
+                <button onClick="{{ h.onClick }}" style="{{ h.style }}">{{ h.label }}{{ h.arrow }}</button>
+              </sc-for>
+              <span style="text-align:right;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8A7E72;font-weight:600">Acciones</span>
+            </div>
+            <sc-for list="{{ resRows }}" as="r" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:1.2fr 1.1fr .9fr 1fr 1.1fr 1fr 1.6fr;gap:12px;padding:15px 22px;border-top:1px solid #F2EBE0;align-items:center;font-size:13.5px">
+                <span style="font-weight:600">{{ r.office }}</span>
+                <span style="color:#5C5249">{{ r.client }}</span>
+                <span style="color:#5C5249">{{ r.dateLabel }}</span>
+                <span style="font-family:'Spline Sans Mono',monospace;font-size:12px;color:#5C5249">{{ r.timeLabel }}</span>
+                <span style="display:flex;flex-direction:column;gap:5px;align-items:flex-start">
+                  <span style="font-weight:600">{{ r.priceLabel }}</span>
+                  <sc-if value="{{ r.showPaid }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.togglePaid }}" style="{{ r.paidStyle }}">{{ r.paidLabel }}</button></sc-if>
+                </span>
+                <span><span style="{{ r.badgeStyle }}">{{ r.statusLabel }}</span></span>
+                <span style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">
+                  <sc-if value="{{ r.canConfirm }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.confirm }}" style="padding:6px 11px;background:#6E8158;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer">Confirmar</button></sc-if>
+                  <sc-if value="{{ r.canModify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.move }}" style="padding:6px 11px;background:#EFE7DC;color:#2C2622;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer">Mover</button></sc-if>
+                  <sc-if value="{{ r.canModify }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.cancel }}" style="padding:6px 11px;background:#F4EDE3;color:#B0685C;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer">Cancelar</button></sc-if>
+                  <sc-if value="{{ r.canRestore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.restore }}" style="padding:6px 11px;background:#6E8158;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer">Reactivar</button></sc-if>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- ESPACIOS -->
+        <sc-if value="{{ aSpaces }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="font-family:'Spectral',serif;font-size:34px">Espacios</div>
+            <button onClick="{{ openBlock }}" style="padding:11px 18px;background:#2C2622;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">Bloquear espacio</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+            <sc-for list="{{ spaceCards }}" as="s" hint-placeholder-count="6">
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(44,38,34,.08)">
+                <div style="{{ s.coverStyle }};height:120px;position:relative">
+                  <span style="position:absolute;top:11px;left:11px;font-size:11px;font-weight:600;color:#fff;background:rgba(44,38,34,.5);padding:4px 10px;border-radius:999px">{{ s.typeLabel }}</span>
+                  <span style="{{ s.activeBadge }}">{{ s.activeLabel }}</span>
+                </div>
+                <div style="padding:16px">
+                  <input value="{{ s.nameVal }}" onInput="{{ s.onName }}" style="width:100%;font-family:'Spectral',serif;font-size:19px;color:#2C2622;border:none;border-bottom:1px solid transparent;outline:none;padding:0 0 2px;background:transparent" style-focus="border-bottom:1px solid #BC6B4F" />
+                  <div style="display:flex;align-items:center;gap:9px;margin-top:10px">
+                    <span style="font-size:12px;color:#8A7E72">Capacidad</span>
+                    <button onClick="{{ s.decCap }}" style="width:26px;height:26px;border-radius:7px;border:1px solid #E0D5C6;background:#fff;cursor:pointer;font-size:15px;color:#5C5249">â€“</button>
+                    <span style="font-size:14px;font-weight:600;min-width:18px;text-align:center">{{ s.capNum }}</span>
+                    <button onClick="{{ s.incCap }}" style="width:26px;height:26px;border-radius:7px;border:1px solid #E0D5C6;background:#fff;cursor:pointer;font-size:15px;color:#5C5249">+</button>
+                  </div>
+                  <div style="display:flex;gap:6px;margin-top:10px">
+                    <button onClick="{{ s.setOffice }}" style="{{ s.officeBtnStyle }}">Oficina</button>
+                    <button onClick="{{ s.setMeeting }}" style="{{ s.meetingBtnStyle }}">Sala de juntas</button>
+                  </div>
+
+                  <div style="font-size:11.5px;font-weight:600;color:#8A7E72;margin-top:14px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em">Fotos</div>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ s.photoThumbs }}" as="ph" hint-placeholder-count="3">
+                      <button onClick="{{ ph.onClick }}" title="Cambiar foto" style="{{ ph.style }}">{{ ph.label }}</button>
+                    </sc-for>
+                  </div>
+
+                  <div style="font-size:11.5px;font-weight:600;color:#8A7E72;margin-top:14px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">DescripciÃ³n para clientes</div>
+                  <textarea value="{{ s.desc }}" onInput="{{ s.onDesc }}" placeholder="Describe este espacioâ€¦" style="width:100%;min-height:58px;resize:vertical;padding:10px 12px;border:1px solid #E0D5C6;border-radius:10px;font-size:13px;color:#2C2622;outline:none;line-height:1.45"></textarea>
+
+                  <div style="font-size:11.5px;font-weight:600;color:#8A7E72;margin-top:14px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em">Amenidades</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+                    <sc-for list="{{ s.amenChips }}" as="a" hint-placeholder-count="3">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#5C5249;background:#F4EDE3;padding:5px 7px 5px 11px;border-radius:999px">{{ a.label }}<button onClick="{{ a.remove }}" style="border:none;background:transparent;color:#B0685C;cursor:pointer;font-size:14px;line-height:1;padding:0">Ã—</button></span>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <input value="{{ s.amenInputVal }}" onInput="{{ s.onAmenInput }}" placeholder="AÃ±adir amenidadâ€¦" style="flex:1;padding:9px 11px;border:1px solid #E0D5C6;border-radius:9px;font-size:12.5px;color:#2C2622;outline:none" />
+                    <button onClick="{{ s.addAmen }}" style="padding:9px 14px;background:#EFE7DC;color:#2C2622;border:none;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer">Agregar</button>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+                    <span style="font-size:12px;color:#8A7E72">Tarifa/h</span>
+                    <button onClick="{{ s.decRate }}" style="width:28px;height:28px;border-radius:8px;border:1px solid #E0D5C6;background:#fff;cursor:pointer;font-size:16px;color:#5C5249">â€“</button>
+                    <span style="font-family:'Spectral',serif;font-size:17px;min-width:64px;text-align:center">{{ s.rateLabel }}</span>
+                    <button onClick="{{ s.incRate }}" style="width:28px;height:28px;border-radius:8px;border:1px solid #E0D5C6;background:#fff;cursor:pointer;font-size:16px;color:#5C5249">+</button>
+                  </div>
+                  <button onClick="{{ s.toggleActive }}" style="{{ s.toggleStyle }}">{{ s.toggleLabel }}</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- USUARIOS -->
+        <sc-if value="{{ aUsers }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Spectral',serif;font-size:34px;margin-bottom:18px">Usuarios</div>
+          <div style="background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(44,38,34,.08);overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.3fr 1.4fr 1.2fr 1fr .7fr .9fr;gap:12px;padding:14px 22px;background:#F6F0E7;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8A7E72">
+              <span>Usuario</span><span>Correo</span><span>WhatsApp</span><span>Acceso</span><span>Reservas</span><span>Estado</span>
+            </div>
+            <sc-for list="{{ userRows }}" as="u" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:1.3fr 1.4fr 1.2fr 1fr .7fr .9fr;gap:12px;padding:15px 22px;border-top:1px solid #F2EBE0;align-items:center;font-size:13.5px">
+                <span style="display:flex;align-items:center;gap:10px"><span style="{{ u.avatarStyle }}">{{ u.initial }}</span><span style="font-weight:600">{{ u.name }}</span></span>
+                <span style="color:#5C5249">{{ u.email }}</span>
+                <span style="display:flex;align-items:center;gap:5px"><span style="font-family:'Spline Sans Mono',monospace;font-size:12px;color:#8A7E72">{{ u.ccVal }}</span><input value="{{ u.whatsVal }}" onInput="{{ u.onWhats }}" inputmode="tel" placeholder="â€”" style="width:104px;font-family:'Spline Sans Mono',monospace;font-size:12px;color:#5C5249;border:1px solid #E8DECF;border-radius:7px;padding:5px 8px;outline:none;background:#fff" /></span>
+                <span style="color:#5C5249">{{ u.provider }}</span>
+                <span style="font-weight:600">{{ u.count }}</span>
+                <span><span style="font-size:12px;font-weight:600;color:#6E8158;background:#6E81581A;padding:3px 10px;border-radius:999px">Activo</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </main>
+    </div>
+  </sc-if>
+
+  <!-- TOAST -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:34px;left:50%;transform:translateX(-50%);z-index:400;background:#2C2622;color:#fff;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .25s ease">{{ toast }}</div>
+  </sc-if>
+
+  <!-- MODAL -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:380;background:rgba(44,38,34,.42);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .2s ease">
+      <div style="background:#fff;border-radius:20px;width:540px;max-width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:modalIn .25s ease;padding:26px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <div style="font-family:'Spectral',serif;font-size:23px">{{ modalTitle }}</div>
+          <button onClick="{{ modalClose }}" style="width:32px;height:32px;border-radius:50%;border:none;background:#F2EBE0;cursor:pointer;font-size:17px;color:#5C5249">Ã—</button>
+        </div>
+        <div style="font-size:14px;color:#8A7E72;margin-bottom:18px">{{ modalSubtitle }}</div>
+
+        <sc-if value="{{ modalNeedsClient }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:13px;font-weight:600;color:#5C5249;margin-bottom:8px">Cliente</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+            <sc-for list="{{ modalClients }}" as="c" hint-placeholder-count="3">
+              <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div style="font-size:13px;font-weight:600;color:#5C5249;margin-bottom:8px">Espacio</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+          <sc-for list="{{ modalOffices }}" as="o" hint-placeholder-count="6">
+            <button onClick="{{ o.onClick }}" style="{{ o.style }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="font-size:13px;font-weight:600;color:#5C5249;margin-bottom:8px">Fecha</div>
+        <div class="nohide" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px">
+          <sc-for list="{{ modalDays }}" as="d" hint-placeholder-count="8">
+            <button onClick="{{ d.onClick }}" style="{{ d.style }}"><span style="font-size:11px;opacity:.7">{{ d.wk }}</span><span style="font-size:16px;font-weight:600">{{ d.day }}</span></button>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;gap:20px">
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:#5C5249;margin-bottom:8px">{{ modalStartLabel }}</div>
+            <div class="nohide" style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ modalStartHours }}" as="h" hint-placeholder-count="6">
+                <button onClick="{{ h.onClick }}" style="{{ h.style }}">{{ h.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ modalNeedsEnd }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600;color:#5C5249;margin-bottom:8px">Hasta</div>
+              <div class="nohide" style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ modalEndHours }}" as="h" hint-placeholder-count="6">
+                  <button onClick="{{ h.onClick }}" style="{{ h.style }}">{{ h.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:24px">
+          <div style="flex:1;font-size:14px;color:#5C5249">{{ modalSummary }}</div>
+          <button onClick="{{ modalClose }}" style="padding:11px 18px;background:#F2EBE0;color:#5C5249;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer">Cancelar</button>
+          <button onClick="{{ modalSave }}" style="{{ modalSaveStyle }}">{{ modalSaveLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Terracota&quot;,&quot;Ãndigo&quot;,&quot;Olivo&quot;,&quot;Ciruela&quot;],&quot;default&quot;:&quot;Terracota&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;texture&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rayas&quot;,&quot;Liso&quot;,&quot;Degradado&quot;,&quot;Puntos&quot;],&quot;default&quot;:&quot;Rayas&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Redondeado&quot;,&quot;Recto&quot;],&quot;default&quot;:&quot;Redondeado&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  HALVES = Array.from({length:24},(_,i)=>8+i*0.5);   // 8.0 .. 19.5 (slot starts)
+  BOUNDS = Array.from({length:24},(_,i)=>8.5+i*0.5);  // 8.5 .. 20.0 (end boundaries)
+  HOURS = [8,9,10,11,12,13,14,15,16,17,18,19];
+  WK = ['Dom','Lun','Mar','MiÃ©','Jue','Vie','SÃ¡b'];
+  MO = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  CLAY='#BC6B4F'; SAGE='#7C8466';
+
+  state = {
+    mode:'client', user:null, store:null,
+    clientTab:'browse', browseView:'list',
+    authEmailMode:false, authName:'', authEmail:'', phoneCC:'+52', phoneNum:'',
+    browseFilter:'all', browseDate:null,
+    detailOffice:null, detailDate:null, sel:[],
+    adminView:'dash', resFilter:'all', resScope:'upcoming', resSearch:'', resSortKey:'date', resSortDir:'desc',
+    adminAuthed:false, adminForgot:false, adminEmail:'', adminPw:'', adminPw2:'',
+    amenInputs:{},
+    modal:null, toast:''
+  };
+
+  // ---------- helpers ----------
+  iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+  today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+  addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  parse(iso){const[y,m,da]=iso.split('-').map(Number);return new Date(y,m-1,da);}
+  fmtDate(iso){const d=this.parse(iso);return `${this.WK[d.getDay()]} ${d.getDate()} ${this.MO[d.getMonth()]}`;}
+  fmtMoney(n){return '$'+Math.round(n).toLocaleString('es-MX');}
+  hh(x){return `${Math.floor(x)}:${x%1?'30':'00'}`;}
+  other(x){return x%1?x-0.5:x+0.5;}
+  durHours(slots){return slots.length*0.5;}
+  durLabel(h){return (Number.isInteger(h)?h:h.toFixed(1))+' h';}
+  rangeLabel(slots){if(!slots||!slots.length)return'';const a=Math.min(...slots),b=Math.max(...slots)+0.5;return `${this.hh(a)}â€“${this.hh(b)}`;}
+  priceOf(rate,slots){return rate*slots.length*0.5;}
+
+  // ---------- seed ----------
+  componentDidMount(){
+    let store=null,user=null;
+    try{store=JSON.parse(localStorage.getItem('dosamigos_store_v3')||'null');}catch(e){}
+    try{user=JSON.parse(localStorage.getItem('dosamigos_user_v2')||'null');}catch(e){}
+    if(!store)store=this.seed();
+    let mig=false;
+    store.users.forEach(u=>{ if(u.id==='u1'&&!u.whatsapp){u.cc='+52';u.whatsapp='5512345678';mig=true;} if(u.id==='u2'&&!u.whatsapp){u.cc='+52';u.whatsapp='5598765432';mig=true;} });
+    if(mig)this.save(store);
+    let adminAuthed=false; try{adminAuthed=localStorage.getItem('dosamigos_admin_authed')==='1';}catch(e){}
+    this.setState({store,user,adminAuthed});
+  }
+  hoursToHalves(arr){const out=[];arr.forEach(h=>{out.push(h);out.push(h+0.5);});return out;}
+  seed(){
+    const offices=[
+      {id:'o1',name:'Oficina 1',abbr:'O1',type:'office',cap:4,rate:480,active:true,x:25.2,y:56.8,photos:[],desc:'Oficina privada luminosa para equipos de hasta 4 personas, con escritorios y acceso a sala comÃºn.',amen:['Wi-Fi de fibra','Aire acondicionado','PizarrÃ³n','Luz natural']},
+      {id:'o2',name:'Oficina 2',abbr:'O2',type:'office',cap:6,rate:620,active:true,x:39.3,y:12.4,photos:[],desc:'Oficina amplia para equipos de hasta 6 personas, con pantalla y cafÃ© incluido.',amen:['Wi-Fi de fibra','Aire acondicionado','Pantalla 4K','CafÃ© incluido']},
+      {id:'m1',name:'Sala de juntas 1',abbr:'J1',type:'meeting',cap:8,rate:350,active:true,x:50.4,y:26.5,photos:[],desc:'Sala equipada para juntas y presentaciones, con pantalla y videollamada.',amen:['Pantalla 4K','Videollamada','PizarrÃ³n','CafÃ© incluido']},
+      {id:'m2',name:'Sala de juntas 2',abbr:'J2',type:'meeting',cap:12,rate:520,active:true,x:48.6,y:92.2,photos:[],desc:'Sala grande para presentaciones y reuniones de hasta 12 personas, con sonido y servicio de cafÃ©.',amen:['Pantalla 4K','Videollamada','Sonido','Servicio de cafÃ©']},
+      {id:'d1',name:'Despacho 1',abbr:'D1',type:'office',cap:2,rate:280,active:true,x:52.8,y:77.2,photos:[],desc:'Despacho privado para 2 personas, ideal para trabajo concentrado.',amen:['Wi-Fi de fibra','Escritorio doble','Luz natural']},
+      {id:'d2',name:'Despacho 2',abbr:'D2',type:'office',cap:2,rate:280,active:true,x:60.2,y:69.7,photos:[],desc:'Despacho privado para 2 personas con aire acondicionado.',amen:['Wi-Fi de fibra','Escritorio doble','Aire acondicionado']},
+      {id:'d3',name:'Despacho 3',abbr:'D3',type:'office',cap:3,rate:340,active:true,x:67.7,y:61.7,photos:[],desc:'Despacho privado para 3 personas, con cabina y pizarrÃ³n.',amen:['Wi-Fi de fibra','Cabina privada','PizarrÃ³n']},
+      {id:'d4',name:'Despacho 4',abbr:'D4',type:'office',cap:4,rate:420,active:true,x:75.1,y:53.0,photos:[],desc:'Despacho privado para 4 personas con buena luz natural.',amen:['Wi-Fi de fibra','Aire acondicionado','Luz natural']}
+    ];
+    const t=this.today();
+    const D=n=>this.iso(this.addDays(t,n));
+    const rate=id=>offices.find(o=>o.id===id).rate;
+    const mk=(id,oid,uid,un,date,hours,status,paid)=>{const slots=this.hoursToHalves(hours);return{id,oid,uid,un,date,slots,status,price:rate(oid)*slots.length*0.5,kind:'res',paid:!!paid};};
+    const reservations=[
+      mk('r1','o1','u1','MarÃ­a LÃ³pez',D(0),[9,10,11],'confirmed',true),
+      mk('r2','m1','u2','Carlos Ruiz',D(0),[13,14],'pending',false),
+      mk('r3','d3','u1','MarÃ­a LÃ³pez',D(1),[10,11,12,13],'confirmed',false),
+      mk('r4','m2','u2','Carlos Ruiz',D(1),[16,17],'pending',false),
+      mk('r5','o2','u1','MarÃ­a LÃ³pez',D(2),[9,10],'confirmed',true),
+      mk('r6','d1','u2','Carlos Ruiz',D(0),[15,16],'cancelled',false),
+      {id:'b1',oid:'d4',uid:null,un:'Mantenimiento',date:D(0),slots:this.hoursToHalves([8,9]),status:'block',price:0,kind:'block',paid:false}
+    ];
+    const users=[
+      {id:'u1',name:'MarÃ­a LÃ³pez',email:'maria.lopez@gmail.com',provider:'Google',cc:'+52',whatsapp:'5512345678'},
+      {id:'u2',name:'Carlos Ruiz',email:'carlos.ruiz@outlook.com',provider:'Correo',cc:'+52',whatsapp:'5598765432'}
+    ];
+    return {offices,reservations,users};
+  }
+  save(store){try{localStorage.setItem('dosamigos_store_v3',JSON.stringify(store));}catch(e){}}
+  update(fn){this.setState(s=>{const store={offices:s.store.offices.map(o=>({...o,photos:(o.photos||[]).slice()})),reservations:s.store.reservations.map(r=>({...r,slots:r.slots.slice()})),users:s.store.users.map(u=>({...u}))};fn(store);this.save(store);return{store};});}
+  flash(msg){this.setState({toast:msg});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:''}),2200);}
+
+  // ---------- auth ----------
+  login(provider,name,email){
+    const user={id:'me',name,email,provider};
+    try{localStorage.setItem('dosamigos_user_v2',JSON.stringify(user));}catch(e){}
+    this.update(store=>{if(!store.users.find(u=>u.id==='me'))store.users.push({id:'me',name,email,provider});});
+    this.setState({user,clientTab:'browse',authEmailMode:false});
+  }
+  logout(){try{localStorage.removeItem('dosamigos_user_v2');}catch(e){}this.setState({user:null,clientTab:'browse',authEmailMode:false,detailOffice:null});}
+  savePhone(){const cc=this.state.phoneCC||'+52';const num=(this.state.phoneNum||'').replace(/\D/g,'');if(num.length<7){this.flash('Ingresa un nÃºmero de WhatsApp vÃ¡lido');return;}const user={...this.state.user,cc,whatsapp:num};try{localStorage.setItem('dosamigos_user_v2',JSON.stringify(user));}catch(e){}this.update(s=>{const u=s.users.find(x=>x.id==='me');if(u){u.cc=cc;u.whatsapp=num;}});this.setState({user,clientTab:'browse'});this.flash('Â¡Listo! Te contactaremos por WhatsApp');}
+
+  // ---------- availability ----------
+  bookedSet(oid,date){const set={};this.state.store.reservations.forEach(r=>{if(r.oid===oid&&r.date===date&&r.status!=='cancelled')r.slots.forEach(x=>{set[x]=r;});});return set;}
+  occAt(booked,x){return booked[x]||booked[this.other(x)]||null;}   // whole-hour blocking
+  hoursFree(booked){return this.HOURS.filter(h=>!booked[h]&&!booked[h+0.5]).length;}
+
+  // ---------- client booking ----------
+  toggleSlot(x){this.setState(s=>{const sel=s.sel.includes(x)?s.sel.filter(v=>v!==x):[...s.sel,x];return{sel:sel.sort((a,b)=>a-b)};});}
+  reserve(){
+    const{detailOffice,detailDate,sel,user,store}=this.state;
+    if(!sel.length)return;
+    const off=store.offices.find(o=>o.id===detailOffice);
+    const slots=sel.slice().sort((a,b)=>a-b);
+    if(this.conflicts(detailOffice,detailDate||this.iso(this.today()),slots)){this.flash('Ese horario ya no estÃ¡ disponible');return;}
+    const id='r'+Date.now();
+    this.update(st=>{st.reservations.push({id,oid:detailOffice,uid:user.id,un:user.name,date:detailDate||this.iso(this.today()),slots,status:'pending',price:this.priceOf(off.rate,slots),kind:'res',paid:false});});
+    this.setState({sel:[],detailOffice:null,clientTab:'bookings'});
+    this.flash('Solicitud enviada Â· pendiente de confirmar');
+  }
+  cancelRes(id){this.update(s=>{const r=s.reservations.find(x=>x.id===id);if(r){r.prevStatus=r.status;r.status='cancelled';}});this.flash('Reserva cancelada');}
+  confirmRes(id){this.update(s=>{const r=s.reservations.find(x=>x.id===id);if(r)r.status='confirmed';});this.flash('Reserva confirmada');}
+  restoreRes(id){this.update(s=>{const r=s.reservations.find(x=>x.id===id);if(r)r.status=r.prevStatus||'confirmed';});this.flash('Reserva reactivada');}
+  togglePaid(id){this.update(s=>{const r=s.reservations.find(x=>x.id===id);if(r)r.paid=!r.paid;});}
+
+  // ---------- conflict guard ----------
+  occupiedHours(oid,date,ignoreId){const set={};this.state.store.reservations.forEach(r=>{if(r.oid===oid&&r.date===date&&r.status!=='cancelled'&&r.id!==ignoreId)r.slots.forEach(x=>set[Math.floor(x)]=true);});return set;}
+  conflicts(oid,date,slots,ignoreId){const occ=this.occupiedHours(oid,date,ignoreId);return slots.some(x=>occ[Math.floor(x)]);}
+
+  // ---------- admin auth ----------
+  adminPwStored(){try{return localStorage.getItem('dosamigos_admin_pw')||'';}catch(e){return '';}}
+  doAdminSetup(){const p=this.state.adminPw,p2=this.state.adminPw2;if((p||'').length<4){this.flash('La contraseÃ±a debe tener al menos 4 caracteres');return;}if(p!==p2){this.flash('Las contraseÃ±as no coinciden');return;}try{localStorage.setItem('dosamigos_admin_pw',p);localStorage.setItem('dosamigos_admin_authed','1');}catch(e){}this.setState({adminAuthed:true,adminPw:'',adminPw2:''});this.flash('ContraseÃ±a creada Â· sesiÃ³n iniciada');}
+  doAdminLogin(){const email=(this.state.adminEmail||'').trim().toLowerCase();if(email!=='dosamigoscowork@gmail.com'){this.flash('Correo de administrador no reconocido');return;}if(this.state.adminPw!==this.adminPwStored()){this.flash('ContraseÃ±a incorrecta');return;}try{localStorage.setItem('dosamigos_admin_authed','1');}catch(e){}this.setState({adminAuthed:true,adminPw:''});this.flash('SesiÃ³n iniciada');}
+  doAdminForgot(){this.flash('Enviamos un enlace de restablecimiento a dosamigoscowork@gmail.com');}
+  doAdminReset(){try{localStorage.removeItem('dosamigos_admin_pw');}catch(e){}this.setState({adminForgot:false,adminPw:'',adminPw2:''});this.flash('Crea una nueva contraseÃ±a');}
+  adminLogout(){try{localStorage.removeItem('dosamigos_admin_authed');}catch(e){}this.setState({adminAuthed:false,adminForgot:false});}
+
+  // ---------- admin space/user edits ----------
+  setName(id,v){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.name=v;});}
+  bumpCap(id,d){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.cap=Math.max(1,o.cap+d);});}
+  setType(id,t){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.type=t;});}
+  setAmenInput(id,v){this.setState(s=>({amenInputs:{...s.amenInputs,[id]:v}}));}
+  addAmen(id){const v=(this.state.amenInputs[id]||'').trim();if(!v)return;this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o){o.amen=(o.amen||[]).slice();o.amen.push(v);}});this.setState(s=>({amenInputs:{...s.amenInputs,[id]:''}}));}
+  removeAmen(id,idx){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o&&o.amen){o.amen=o.amen.slice();o.amen.splice(idx,1);}});}
+  setUserWhats(id,v){const num=(v||'').replace(/\D/g,'');this.update(s=>{const u=s.users.find(x=>x.id===id);if(u)u.whatsapp=num;});}
+
+  // ---------- admin space edits ----------
+  bumpRate(id,d){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.rate=Math.max(50,o.rate+d);});}
+  toggleActive(id){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.active=!o.active;});}
+  setDesc(id,v){this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o)o.desc=v;});}
+  pickPhoto(id,idx){
+    const input=document.createElement('input');input.type='file';input.accept='image/*';
+    input.onchange=()=>{const f=input.files&&input.files[0];if(!f)return;const fr=new FileReader();
+      fr.onload=()=>{const img=new Image();img.onload=()=>{
+        const max=900;let w=img.width,h=img.height;const sc=Math.min(1,max/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);
+        const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+        const url=c.toDataURL('image/jpeg',0.78);
+        this.update(s=>{const o=s.offices.find(x=>x.id===id);if(o){o.photos=(o.photos||[]).slice();o.photos[idx]=url;}});
+        this.flash('Foto actualizada');
+      };img.src=fr.result;};
+      fr.readAsDataURL(f);};
+    input.click();
+  }
+
+  // ---------- modals ----------
+  openReschedule(id){const r=this.state.store.reservations.find(x=>x.id===id);this.setState({modal:{type:'reschedule',resId:id,oid:r.oid,date:r.date,start:Math.min(...r.slots),dur:r.slots.length}});}
+  openBlock(){this.setState({modal:{type:'block',oid:this.state.store.offices[0].id,date:this.iso(this.today()),start:null,end:null}});}
+  openNewRes(){const st=this.state.store;this.setState({modal:{type:'newres',uid:st.users[0].id,oid:st.offices[0].id,date:this.iso(this.today()),start:null,end:null}});}
+  modalSet(patch){this.setState(s=>{const m={...s.modal,...patch};if(m.type!=='reschedule'&&m.start!=null&&m.end!=null&&m.end<=m.start)m.end=null;return{modal:m};});}
+  modalCommit(){
+    const m=this.state.modal;const st=this.state.store;
+    if(m.type==='reschedule'){
+      const slots=[];for(let i=0;i<m.dur;i++)slots.push(m.start+i*0.5);
+      const off=st.offices.find(o=>o.id===m.oid);
+      if(this.conflicts(m.oid,m.date,slots,m.resId)){this.flash('Ese horario ya estÃ¡ ocupado en '+off.name);return;}
+      this.update(s=>{const r=s.reservations.find(x=>x.id===m.resId);if(r){r.date=m.date;r.oid=m.oid;r.slots=slots;r.price=this.priceOf(off.rate,slots);}});
+      this.flash('Reserva actualizada');
+    }else if(m.type==='block'){
+      if(m.start==null||m.end==null)return;
+      const slots=[];for(let x=m.start;x<m.end;x+=0.5)slots.push(x);
+      const off=st.offices.find(o=>o.id===m.oid);
+      if(this.conflicts(m.oid,m.date,slots)){this.flash('Ese horario ya estÃ¡ ocupado en '+off.name);return;}
+      this.update(s=>{s.reservations.push({id:'b'+Date.now(),oid:m.oid,uid:null,un:'Mantenimiento',date:m.date,slots,status:'block',price:0,kind:'block',paid:false});});
+      this.flash('Bloqueo creado en '+off.name);
+    }else{ // newres
+      if(m.start==null||m.end==null)return;
+      const slots=[];for(let x=m.start;x<m.end;x+=0.5)slots.push(x);
+      const off=st.offices.find(o=>o.id===m.oid);const u=st.users.find(x=>x.id===m.uid);
+      if(this.conflicts(m.oid,m.date,slots)){this.flash('Ese horario ya estÃ¡ ocupado en '+off.name);return;}
+      this.update(s=>{s.reservations.push({id:'r'+Date.now(),oid:m.oid,uid:m.uid,un:u.name,date:m.date,slots,status:'confirmed',price:this.priceOf(off.rate,slots),kind:'res',paid:false});});
+      this.flash('Reserva creada para '+u.name);
+    }
+    this.setState({modal:null});
+  }
+
+  cover(type){const a=type==='meeting'?'#C4CDB4':'#D8C6AE';const b=type==='meeting'?'#B4BF9F':'#CBB69C';const t=this._texture||'Rayas';if(t==='Liso')return `background-color:${a}`;if(t==='Degradado')return `background-image:linear-gradient(135deg,${a},${b})`;if(t==='Puntos')return `background-color:${a};background-image:radial-gradient(${b} 2.4px,transparent 2.4px);background-size:15px 15px`;return `background-color:${a};background-image:repeating-linear-gradient(45deg,${a},${a} 9px,${b} 9px,${b} 18px)`;}
+  photoCover(o){const u=o.photos&&o.photos[0];return u?`background-image:url(${u});background-size:cover;background-position:center`:this.cover(o.type);}
+
+  // ---------- render ----------
+  renderVals(){
+    if(!this.state.store)return{};
+    const S=this.state, st=S.store;
+    const isClient=S.mode==='client', isAdmin=S.mode==='admin';
+    const ACC={'Terracota':['#BC6B4F','#7C8466'],'Ãndigo':['#566FB0','#7C8466'],'Olivo':['#7C8466','#BC6B4F'],'Ciruela':['#9A5B7C','#7C8466']};
+    const _acc=ACC[this.props.accent]||ACC['Terracota']; this.CLAY=_acc[0]; this.SAGE=_acc[1];
+    this._texture=this.props.texture||'Rayas';
+    this._round=(this.props.shape||'Redondeado')!=='Recto';
+    const offById=id=>st.offices.find(o=>o.id===id);
+    const typeLabel=t=>t==='meeting'?'Sala de juntas':'Oficina privada';
+    const statusInfo={pending:['Pendiente','#B8863B'],confirmed:['Confirmada','#6E8158'],cancelled:['Cancelada','#A89C8E'],block:['Bloqueo','#8A7E72']};
+    const todayIso=this.iso(this.today());
+    const availColorFor=f=>f===0?'#B0685C':f<5?'#B8863B':'#6E8158';
+    const mkChipBtn=(active,c)=>`display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;padding:8px 4px;border-radius:${this._round?13:7}px;border:1px solid ${active?c:'#E0D5C6'};background:${active?c:'#fff'};color:${active?'#fff':'#5C5249'};cursor:pointer;flex:none`;
+
+    const out={
+      isClient,isAdmin,
+      modeClientStyle:`padding:9px 17px;border:none;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:${isClient?'#EFE7DC':'transparent'};color:${isClient?'#2C2622':'#C9BEB0'}`,
+      modeAdminStyle:`padding:9px 17px;border:none;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:${isAdmin?'#EFE7DC':'transparent'};color:${isAdmin?'#2C2622':'#C9BEB0'}`,
+      setClient:()=>this.setState({mode:'client'}), setAdmin:()=>this.setState({mode:'admin'}),
+      toast:S.toast
+    };
+
+    // ===== ADMIN AUTH =====
+    const hasPw=!!this.adminPwStored();
+    out.adminConsole=isAdmin&&S.adminAuthed;
+    out.adminLogin=isAdmin&&!S.adminAuthed;
+    out.adminIsSetup=isAdmin&&!S.adminAuthed&&!hasPw;
+    out.adminIsForgot=isAdmin&&!S.adminAuthed&&hasPw&&S.adminForgot;
+    out.adminIsLogin=isAdmin&&!S.adminAuthed&&hasPw&&!S.adminForgot;
+    out.adminEmailVal=S.adminEmail; out.adminPwVal=S.adminPw; out.adminPw2Val=S.adminPw2;
+    out.setAdminEmail=e=>this.setState({adminEmail:e.target.value});
+    out.setAdminPw=e=>this.setState({adminPw:e.target.value});
+    out.setAdminPw2=e=>this.setState({adminPw2:e.target.value});
+    out.doAdminSetup=()=>this.doAdminSetup();
+    out.doAdminLogin=()=>this.doAdminLogin();
+    out.doAdminForgot=()=>this.doAdminForgot();
+    out.doAdminReset=()=>this.doAdminReset();
+    out.showForgot=()=>this.setState({adminForgot:true});
+    out.hideForgot=()=>this.setState({adminForgot:false});
+    out.adminLogout=()=>this.adminLogout();
+
+    // ===== CLIENT =====
+    const loggedIn=!!S.user, inDetail=!!S.detailOffice;
+    out.vAuth=!loggedIn; out.authEmailMode=S.authEmailMode; out.authChooserMode=!S.authEmailMode;
+    out.authName=S.authName; out.authEmail=S.authEmail;
+    out.setAuthName=e=>this.setState({authName:e.target.value});
+    out.setAuthEmailVal=e=>this.setState({authEmail:e.target.value});
+    out.loginGoogle=()=>this.login('Google','Daniel Soto','daniel.soto@gmail.com');
+    out.loginFacebook=()=>this.login('Facebook','Daniel Soto','daniel.soto@facebook.com');
+    out.startEmail=()=>this.setState({authEmailMode:true});
+    out.backFromEmail=()=>this.setState({authEmailMode:false});
+    out.submitEmail=()=>{const n=(S.authName||'').trim()||'Invitado';const em=(S.authEmail||'').trim()||'invitado@correo.com';this.login('Correo',n,em);};
+
+    const ready=loggedIn&&!!S.user.whatsapp;
+    out.vPhone=loggedIn&&!S.user.whatsapp;
+    out.phoneCC=S.phoneCC; out.phoneNum=S.phoneNum;
+    out.setPhoneCC=e=>this.setState({phoneCC:e.target.value});
+    out.setPhoneNum=e=>this.setState({phoneNum:e.target.value});
+    out.savePhone=()=>this.savePhone();
+    out.vBrowse=ready&&!inDetail&&S.clientTab==='browse';
+    out.vBookings=ready&&!inDetail&&S.clientTab==='bookings';
+    out.vProfile=ready&&!inDetail&&S.clientTab==='profile';
+    out.vDetail=ready&&inDetail;
+    out.showTabs=ready&&!inDetail;
+
+    if(loggedIn){
+      out.firstName=S.user.name.split(' ')[0];
+      out.userWhats=S.user.whatsapp?`${S.user.cc||''} ${S.user.whatsapp}`:'No registrado';
+      out.userName=S.user.name; out.userEmail=S.user.email; out.providerLabel=S.user.provider; out.userInitial=S.user.name[0]||'U';
+      out.avatarStyle=`width:54px;height:54px;border-radius:${this._round?'50%':'12px'};background:${this.CLAY};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-size:22px;flex:none`;
+      out.logout=()=>this.logout();
+      out.goBrowse=()=>this.setState({clientTab:'browse',detailOffice:null});
+      out.goBookings=()=>this.setState({clientTab:'bookings',detailOffice:null});
+      out.goProfile=()=>this.setState({clientTab:'profile',detailOffice:null});
+      const tabStyle=active=>`flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;background:transparent;border:none;cursor:pointer;color:${active?this.CLAY:'#A89C8E'}`;
+      out.tabBrowseStyle=tabStyle(S.clientTab==='browse');
+      out.tabBookingsStyle=tabStyle(S.clientTab==='bookings');
+      out.tabProfileStyle=tabStyle(S.clientTab==='profile');
+
+      const bDate=S.browseDate||todayIso;
+      out.browseDays=Array.from({length:12},(_,i)=>{const d=this.addDays(this.today(),i);const iso=this.iso(d);const active=iso===bDate;return{wk:i===0?'Hoy':this.WK[d.getDay()],day:d.getDate(),style:mkChipBtn(active,this.CLAY),onClick:()=>this.setState({browseDate:iso})};});
+      const filt=[['all','Todas'],['office','Oficinas'],['meeting','Salas']];
+      out.browseFilters=filt.map(([k,l])=>({label:l,onClick:()=>this.setState({browseFilter:k}),style:`padding:8px 15px;border-radius:999px;border:1px solid ${S.browseFilter===k?'#2C2622':'#E0D5C6'};background:${S.browseFilter===k?'#2C2622':'transparent'};color:${S.browseFilter===k?'#fff':'#5C5249'};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap`}));
+
+      const segStyle=active=>`padding:7px 15px;border:none;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;background:${active?'#fff':'transparent'};color:${active?'#2C2622':'#8A7E72'};box-shadow:${active?'0 1px 2px rgba(0,0,0,.1)':'none'}`;
+      out.browseIsList=S.browseView==='list'; out.browseIsFloor=S.browseView==='floor';
+      out.viewListStyle=segStyle(S.browseView==='list'); out.viewFloorStyle=segStyle(S.browseView==='floor');
+      out.viewList=()=>this.setState({browseView:'list'}); out.viewFloor=()=>this.setState({browseView:'floor'});
+
+      const visible=st.offices.filter(o=>S.browseFilter==='all'||o.type===S.browseFilter);
+      out.officeCards=visible.map(o=>{
+        const booked=this.bookedSet(o.id,bDate);const free=this.hoursFree(booked);const u=o.photos&&o.photos[0];
+        return{name:o.name,typeLabel:typeLabel(o.type),capLabel:`Hasta ${o.cap} personas`,rateLabel:`${this.fmtMoney(o.rate)}/h`,
+          coverStyle:this.photoCover(o),photoTag:u?'':'IMG Â· 1600Ã—900',
+          availLabel:free===0?'Sin cupo':`${free} h libres`,
+          availBadge:`position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:#fff;background:${availColorFor(free)};padding:5px 11px;border-radius:999px`,
+          open:()=>this.setState({detailOffice:o.id,detailDate:bDate,sel:[]})};
+      });
+
+      // floor pins
+      out.floorPins=visible.map(o=>{
+        const free=this.hoursFree(this.bookedSet(o.id,bDate));const c=availColorFor(free);
+        return{name:o.name,label:o.abbr,onClick:()=>this.setState({detailOffice:o.id,detailDate:bDate,sel:[]}),
+          style:`position:absolute;left:${o.x}%;top:${o.y}%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:${this._round?'50%':'10px'};border:2.5px solid #fff;background:${c};color:#fff;font-family:'Figtree',sans-serif;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0`};
+      });
+
+      // bookings
+      const mine=st.reservations.filter(r=>r.uid===S.user.id&&r.kind==='res').sort((a,b)=>a.date.localeCompare(b.date)||a.slots[0]-b.slots[0]);
+      out.hasBookings=mine.length>0; out.noBookings=mine.length===0;
+      out.myReservations=mine.map(r=>{const[lbl,col]=statusInfo[r.status];return{office:offById(r.oid).name,dateLabel:this.fmtDate(r.date),timeLabel:this.rangeLabel(r.slots),priceLabel:this.fmtMoney(r.price),statusLabel:lbl,badgeStyle:`font-size:11.5px;font-weight:700;color:${col};background:${col}1A;padding:5px 11px;border-radius:999px;white-space:nowrap`,cancellable:r.status!=='cancelled',cancel:()=>this.cancelRes(r.id)};});
+
+      // detail
+      if(inDetail){
+        const o=offById(S.detailOffice);const dDate=S.detailDate||todayIso;const booked=this.bookedSet(o.id,dDate);
+        out.dOfficeName=o.name;out.dOfficeType=typeLabel(o.type);out.dCapLabel=`Hasta ${o.cap} personas`;out.dRateLabel=`${this.fmtMoney(o.rate)}/h`;
+        out.dTypePillStyle=`display:inline-block;font-size:11.5px;font-weight:700;color:${o.type==='meeting'?this.SAGE:this.CLAY};background:${(o.type==='meeting'?this.SAGE:this.CLAY)}1A;padding:5px 12px;border-radius:${this._round?'999px':'6px'}`;
+        out.dDesc=o.desc||'Espacio disponible para reservar por hora.';
+        out.dAmenities=o.amen;
+        const ph=(o.photos||[]).filter(Boolean);
+        out.dGallery=ph.length?ph.map((u,i)=>({label:'',style:`background-image:url(${u});background-size:cover;background-position:center`})):[{label:'FOTO Â· vista general',style:this.cover(o.type)},{label:'FOTO Â· detalle',style:this.cover(o.type)},{label:'FOTO Â· entorno',style:this.cover(o.type)}];
+        out.dDays=Array.from({length:12},(_,i)=>{const d=this.addDays(this.today(),i);const iso=this.iso(d);const active=iso===dDate;return{wk:i===0?'Hoy':this.WK[d.getDay()],day:d.getDate(),style:mkChipBtn(active,this.CLAY),onClick:()=>this.setState({detailDate:iso,sel:[]})};});
+        out.dRows=this.HALVES.map(x=>{
+          const occ=this.occAt(booked,x);const isBooked=!!occ;const mineRes=isBooked&&occ.uid===S.user.id;const isBlock=isBooked&&occ.kind==='block';const selected=S.sel.includes(x);
+          let bg='#fff',col='#5C5249',txt='Disponible',border='1px solid #E8DECF';
+          if(selected){bg=this.CLAY;col='#fff';txt='Seleccionado';border='1px solid '+this.CLAY;}
+          else if(isBlock){bg='#EFE7DC';col='#A89C8E';txt='Mantenimiento';}
+          else if(mineRes){bg='#7C84661A';col=this.SAGE;txt='Tu reserva';}
+          else if(isBooked){bg='#F2EBE0';col='#A89C8E';txt='Reservado';}
+          return{time:this.hh(x),barText:txt,
+            barStyle:`flex:1;text-align:left;padding:11px 16px;border-radius:${this._round?'10px':'4px'};background:${bg};color:${col};font-size:13.5px;font-weight:${selected?'600':'500'};border:${border}`,
+            rowStyle:`display:flex;align-items:center;gap:12px;background:transparent;border:none;padding:0;cursor:${isBooked?'default':'pointer'};width:100%`,
+            onClick:()=>{if(!isBooked)this.toggleSlot(x);}};
+        });
+        const hrs=this.durHours(S.sel);const total=o.rate*hrs;
+        out.dFooterSub=S.sel.length?`${this.durLabel(hrs)} Â· ${this.rangeLabel(S.sel)}`:'Selecciona horario';
+        out.dFooterTotal=S.sel.length?this.fmtMoney(total):'â€”';
+        out.dReserveStyle=`padding:14px 26px;border-radius:13px;border:none;font-size:15px;font-weight:600;cursor:${S.sel.length?'pointer':'not-allowed'};background:${S.sel.length?this.CLAY:'#D8CCBC'};color:#fff`;
+        out.doReserve=()=>this.reserve();
+        out.closeDetail=()=>this.setState({detailOffice:null,sel:[]});
+      }
+    }
+
+    // ===== ADMIN =====
+    const pending=st.reservations.filter(r=>r.status==='pending');
+    const navDef=[['dash','Resumen',null],['res','Reservas',pending.length||null],['spaces','Espacios',null],['users','Usuarios',null]];
+    out.navItems=navDef.map(([k,l,b])=>({label:l,badge:b,onClick:()=>this.setState({adminView:k}),style:`display:flex;align-items:center;width:100%;text-align:left;padding:11px 14px;border:none;border-radius:10px;font-size:14.5px;font-weight:600;cursor:pointer;background:${S.adminView===k?'#43392F':'transparent'};color:${S.adminView===k?'#fff':'#C9BEB0'}`}));
+    out.aDash=S.adminView==='dash';out.aRes=S.adminView==='res';out.aSpaces=S.adminView==='spaces';out.aUsers=S.adminView==='users';
+
+    if(S.adminView==='dash'){
+      const td=this.today();
+      out.todayLong=`${this.WK[td.getDay()]} ${td.getDate()} de ${this.MO[td.getMonth()]} de ${td.getFullYear()}`;
+      const month=todayIso.slice(0,7);
+      const ingresos=st.reservations.filter(r=>r.status==='confirmed'&&r.date.slice(0,7)===month).reduce((s,r)=>s+r.price,0);
+      const activeCount=st.offices.filter(o=>o.active).length;
+      const bookedToday=st.reservations.filter(r=>r.date===todayIso&&r.status!=='cancelled'&&r.kind==='res').reduce((s,r)=>s+this.durHours(r.slots),0);
+      const occ=activeCount?Math.round(bookedToday/(activeCount*12)*100):0;
+      const resToday=st.reservations.filter(r=>r.date===todayIso&&r.kind==='res'&&r.status!=='cancelled').length;
+      const porCobrar=st.reservations.filter(r=>r.kind==='res'&&r.status!=='cancelled'&&!r.paid).reduce((s,r)=>s+r.price,0);
+      out.statCards=[
+        {label:'Ingresos del mes',value:this.fmtMoney(ingresos),sub:'Reservas confirmadas',subStyle:'font-size:12px;color:#8A7E72;margin-top:6px'},
+        {label:'OcupaciÃ³n hoy',value:occ+'%',sub:`${this.durLabel(bookedToday)} reservadas`,subStyle:'font-size:12px;color:#8A7E72;margin-top:6px'},
+        {label:'Pendientes',value:String(pending.length),sub:'Por confirmar',subStyle:`font-size:12px;color:${pending.length?'#B8863B':'#8A7E72'};margin-top:6px;font-weight:600`},
+        {label:'Por cobrar',value:this.fmtMoney(porCobrar),sub:'Pagos pendientes',subStyle:'font-size:12px;color:#8A7E72;margin-top:6px'}
+      ];
+      out.pendCount=String(pending.length);out.hasPending=pending.length>0;out.noPending=pending.length===0;
+      out.pendingList=pending.map(r=>({office:offById(r.oid).name,client:r.un,dateLabel:this.fmtDate(r.date),timeLabel:this.rangeLabel(r.slots),priceLabel:this.fmtMoney(r.price),confirm:()=>this.confirmRes(r.id),reject:()=>this.cancelRes(r.id)}));
+      const today=st.reservations.filter(r=>r.date===todayIso&&r.status!=='cancelled').sort((a,b)=>a.slots[0]-b.slots[0]);
+      out.hasToday=today.length>0;out.noToday=today.length===0;
+      out.todayList=today.map(r=>{const col=statusInfo[r.status][1];return{timeLabel:this.rangeLabel(r.slots),office:offById(r.oid).name,client:r.kind==='block'?'Mantenimiento':r.un,dotStyle:`background:${col}`};});
+    }
+
+    if(S.adminView==='res'){
+      out.openNewRes=()=>this.openNewRes();
+      const fdef=[['all','Todas'],['pending','Pendientes'],['confirmed','Confirmadas'],['cancelled','Canceladas']];
+      const chip=(active)=>`padding:8px 16px;border-radius:999px;border:1px solid ${active?'#2C2622':'#D8CCBC'};background:${active?'#2C2622':'#fff'};color:${active?'#fff':'#5C5249'};font-size:13.5px;font-weight:600;cursor:pointer`;
+      out.resFilters=fdef.map(([k,l])=>({label:l,onClick:()=>this.setState({resFilter:k}),style:chip(S.resFilter===k)}));
+      const sdef=[['upcoming','PrÃ³ximas'],['past','Pasadas'],['all','Todas']];
+      out.resScopes=sdef.map(([k,l])=>({label:l,onClick:()=>this.setState({resScope:k}),style:chip(S.resScope===k)}));
+      out.resSearchVal=S.resSearch; out.setResSearch=e=>this.setState({resSearch:e.target.value});
+      const q=(S.resSearch||'').trim().toLowerCase();
+      const cols=[['office','Espacio'],['client','Cliente'],['date','Fecha'],['time','Horario'],['price','Importe'],['status','Estado']];
+      const sv=(r,k)=>k==='office'?offById(r.oid).name:k==='client'?r.un:k==='date'?r.date+String(r.slots[0]).padStart(5,'0'):k==='time'?r.slots[0]:k==='price'?r.price:r.status;
+      out.resHeaders=cols.map(([k,l])=>({label:l,arrow:S.resSortKey===k?(S.resSortDir==='asc'?' â†‘':' â†“'):'',onClick:()=>this.setState(p=>({resSortKey:k,resSortDir:p.resSortKey===k&&p.resSortDir==='asc'?'desc':'asc'})),style:`text-align:left;background:transparent;border:none;cursor:pointer;font-family:'Figtree',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:${S.resSortKey===k?'#2C2622':'#8A7E72'};font-weight:${S.resSortKey===k?'700':'600'};padding:0`}));
+      let rows=st.reservations.filter(r=>r.kind==='res'&&(S.resFilter==='all'||r.status===S.resFilter)&&(S.resScope==='all'||(S.resScope==='past'?r.date<todayIso:r.date>=todayIso))&&(!q||r.un.toLowerCase().includes(q)||offById(r.oid).name.toLowerCase().includes(q)));
+      const dir=S.resSortDir==='asc'?1:-1;
+      rows=rows.slice().sort((a,b)=>{const va=sv(a,S.resSortKey),vb=sv(b,S.resSortKey);return (va<vb?-1:va>vb?1:0)*dir;});
+      out.resRows=rows.map(r=>{const[lbl,col]=statusInfo[r.status];const paidCol=r.paid?'#6E8158':'#B8863B';return{
+        office:offById(r.oid).name,client:r.un,dateLabel:this.fmtDate(r.date),timeLabel:this.rangeLabel(r.slots),priceLabel:this.fmtMoney(r.price),
+        statusLabel:lbl,badgeStyle:`font-size:12px;font-weight:700;color:${col};background:${col}1A;padding:4px 11px;border-radius:999px`,
+        showPaid:r.status!=='cancelled',paidLabel:r.paid?'Pagado':'Por cobrar',
+        paidStyle:`font-size:11.5px;font-weight:700;color:${paidCol};background:${paidCol}1A;border:1px solid ${paidCol}40;padding:3px 9px;border-radius:999px;cursor:pointer`,
+        togglePaid:()=>this.togglePaid(r.id),
+        canConfirm:r.status==='pending',canModify:r.status!=='cancelled',canRestore:r.status==='cancelled',
+        confirm:()=>this.confirmRes(r.id),cancel:()=>this.cancelRes(r.id),move:()=>this.openReschedule(r.id),restore:()=>this.restoreRes(r.id)
+      };});
+    }
+
+    if(S.adminView==='spaces'){
+      out.openBlock=()=>this.openBlock();
+      out.spaceCards=st.offices.map(o=>({
+        name:o.name,typeLabel:typeLabel(o.type),capLabel:`Hasta ${o.cap} personas`,rateLabel:`${this.fmtMoney(o.rate)}/h`,
+        nameVal:o.name,onName:e=>this.setName(o.id,e.target.value),capNum:String(o.cap),
+        decCap:()=>this.bumpCap(o.id,-1),incCap:()=>this.bumpCap(o.id,1),
+        setOffice:()=>this.setType(o.id,'office'),setMeeting:()=>this.setType(o.id,'meeting'),
+        officeBtnStyle:`flex:1;padding:8px;border-radius:8px;border:1px solid ${o.type==='office'?'#2C2622':'#E0D5C6'};background:${o.type==='office'?'#2C2622':'#fff'};color:${o.type==='office'?'#fff':'#5C5249'};font-size:12.5px;font-weight:600;cursor:pointer`,
+        meetingBtnStyle:`flex:1;padding:8px;border-radius:8px;border:1px solid ${o.type==='meeting'?'#2C2622':'#E0D5C6'};background:${o.type==='meeting'?'#2C2622':'#fff'};color:${o.type==='meeting'?'#fff':'#5C5249'};font-size:12.5px;font-weight:600;cursor:pointer`,
+        amenChips:(o.amen||[]).map((a,idx)=>({label:a,remove:()=>this.removeAmen(o.id,idx)})),
+        amenInputVal:this.state.amenInputs[o.id]||'',onAmenInput:e=>this.setAmenInput(o.id,e.target.value),addAmen:()=>this.addAmen(o.id),
+        coverStyle:this.photoCover(o),
+        activeLabel:o.active?'Activo':'Inactivo',
+        activeBadge:`position:absolute;top:11px;right:11px;font-size:11px;font-weight:700;color:#fff;background:${o.active?'#6E8158':'#A89C8E'};padding:4px 10px;border-radius:999px`,
+        photoThumbs:[0,1,2].map(idx=>{const u=o.photos&&o.photos[idx];return{label:u?'':'+',onClick:()=>this.pickPhoto(o.id,idx),style:u?`flex:1;height:46px;border-radius:9px;border:1px solid #E0D5C6;cursor:pointer;background-image:url(${u});background-size:cover;background-position:center`:`flex:1;height:46px;border-radius:9px;border:1.5px dashed #CDBFA9;background:#FAF6EF;color:#B5A892;font-size:20px;cursor:pointer`};}),
+        desc:o.desc||'',onDesc:e=>this.setDesc(o.id,e.target.value),
+        decRate:()=>this.bumpRate(o.id,-20),incRate:()=>this.bumpRate(o.id,20),
+        toggleActive:()=>this.toggleActive(o.id),
+        toggleLabel:o.active?'Marcar inactivo':'Marcar activo',
+        toggleStyle:`width:100%;margin-top:14px;padding:10px;border-radius:10px;border:1px solid #E0D5C6;background:${o.active?'#fff':'#2C2622'};color:${o.active?'#5C5249':'#fff'};font-size:13.5px;font-weight:600;cursor:pointer`
+      }));
+    }
+
+    if(S.adminView==='users'){
+      out.userRows=st.users.map(u=>{const count=st.reservations.filter(r=>r.uid===u.id&&r.kind==='res').length;return{name:u.name,email:u.email,provider:u.provider,ccVal:u.cc||'+52',whatsVal:u.whatsapp||'',onWhats:e=>this.setUserWhats(u.id,e.target.value),count:String(count),initial:u.name[0],avatarStyle:`width:30px;height:30px;border-radius:50%;background:${this.SAGE};color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none`};});
+    }
+
+    // ===== MODAL =====
+    const m=S.modal;
+    out.modalOpen=!!m;
+    if(m){
+      out.modalClose=()=>this.setState({modal:null});
+      out.modalSave=()=>this.modalCommit();
+      out.modalDays=Array.from({length:14},(_,i)=>{const d=this.addDays(this.today(),i);const iso=this.iso(d);const active=iso===m.date;return{wk:i===0?'Hoy':this.WK[d.getDay()],day:d.getDate(),style:mkChipBtn(active,this.CLAY),onClick:()=>this.modalSet({date:iso})};});
+      out.modalOffices=st.offices.map(o=>({label:o.name,onClick:()=>this.modalSet({oid:o.id}),style:`padding:8px 12px;border-radius:9px;border:1px solid ${m.oid===o.id?'#2C2622':'#E0D5C6'};background:${m.oid===o.id?'#2C2622':'#fff'};color:${m.oid===o.id?'#fff':'#5C5249'};font-size:12.5px;font-weight:600;cursor:pointer`}));
+      const hourChip=active=>`min-width:54px;padding:8px 6px;border-radius:9px;border:1px solid ${active?this.CLAY:'#E0D5C6'};background:${active?this.CLAY:'#fff'};color:${active?'#fff':'#5C5249'};font-size:12.5px;font-weight:600;cursor:pointer`;
+      out.modalNeedsClient=m.type==='newres';
+      if(m.type==='newres'){
+        out.modalClients=st.users.map(u=>({label:u.name,onClick:()=>this.modalSet({uid:u.id}),style:`padding:8px 12px;border-radius:9px;border:1px solid ${m.uid===u.id?'#2C2622':'#E0D5C6'};background:${m.uid===u.id?'#2C2622':'#fff'};color:${m.uid===u.id?'#fff':'#5C5249'};font-size:12.5px;font-weight:600;cursor:pointer`}));
+      }
+      if(m.type==='reschedule'){
+        const o=offById(m.oid);
+        out.modalTitle='Mover reserva';out.modalSubtitle=`${this.durLabel(this.durHours(Array(m.dur)))} Â· cambia espacio, fecha u hora`;out.modalNeedsEnd=false;
+        out.modalStartLabel='Nueva hora de inicio';
+        out.modalStartHours=this.HALVES.filter(x=>x+m.dur*0.5<=20).map(x=>({label:this.hh(x),style:hourChip(m.start===x),onClick:()=>this.modalSet({start:x})}));
+        out.modalSummary=`${o.name} Â· ${this.fmtDate(m.date)} Â· ${this.hh(m.start)}â€“${this.hh(m.start+m.dur*0.5)}`;
+        out.modalSaveLabel='Guardar cambios';out.modalSaveStyle=`padding:11px 18px;background:${this.CLAY};color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer`;
+      }else if(m.type==='block'){
+        out.modalTitle='Bloquear espacio';out.modalSubtitle='Reserva el espacio para mantenimiento o uso interno.';out.modalNeedsEnd=true;
+        out.modalStartLabel='Desde';
+        out.modalStartHours=this.HALVES.map(x=>({label:this.hh(x),style:hourChip(m.start===x),onClick:()=>this.modalSet({start:x})}));
+        out.modalEndHours=this.BOUNDS.filter(x=>m.start==null||x>m.start).map(x=>({label:this.hh(x),style:hourChip(m.end===x),onClick:()=>this.modalSet({end:x})}));
+        const ok=m.start!=null&&m.end!=null;
+        out.modalSummary=ok?`${this.fmtDate(m.date)} Â· ${this.hh(m.start)}â€“${this.hh(m.end)}`:'Elige horario';
+        out.modalSaveLabel='Crear bloqueo';out.modalSaveStyle=`padding:11px 18px;background:${ok?'#2C2622':'#D8CCBC'};color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:${ok?'pointer':'not-allowed'}`;
+      }else{
+        const o=offById(m.oid);const ok=m.start!=null&&m.end!=null;
+        out.modalTitle='Nueva reserva';out.modalSubtitle='Crea una reserva confirmada a nombre de un cliente.';out.modalNeedsEnd=true;
+        out.modalStartLabel='Desde';
+        out.modalStartHours=this.HALVES.map(x=>({label:this.hh(x),style:hourChip(m.start===x),onClick:()=>this.modalSet({start:x})}));
+        out.modalEndHours=this.BOUNDS.filter(x=>m.start==null||x>m.start).map(x=>({label:this.hh(x),style:hourChip(m.end===x),onClick:()=>this.modalSet({end:x})}));
+        const slotsN=ok?(m.end-m.start)/0.5:0;
+        out.modalSummary=ok?`${this.fmtDate(m.date)} Â· ${this.hh(m.start)}â€“${this.hh(m.end)} Â· ${this.fmtMoney(o.rate*slotsN*0.5)}`:'Elige horario';
+        out.modalSaveLabel='Crear reserva';out.modalSaveStyle=`padding:11px 18px;background:${ok?this.CLAY:'#D8CCBC'};color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:${ok?'pointer':'not-allowed'}`;
+      }
+    }
+
+    return out;
+  }
+}
+</script>
+</body>
+</html>
+
